@@ -15,6 +15,7 @@ window.SITE_CONFIG = {
     street: '日本橋大伝馬町13-7',
     building: '日本橋大富ビル3階',
     tel: '03-6403-9286',
+    email: '', // 問い合わせ用メールアドレス。特定商取引法に基づく表記に表示します【要記入】
     url: 'https://skyupinc.com',
     representative: '砂川 洋一', // 代表者氏名
   },
@@ -29,6 +30,7 @@ window.SITE_CONFIG = {
     // 例: 'https://forms.office.com/Pages/ResponsePage.aspx?id=XXXXXXXX&embed=true'
     consultation: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=TTb19UmezEWFtYDj6ZMeYMZiTPmWAOtGj2y61kIkbK9UNU5FVzVYUkVBUEkwUTM2RkJHUzdEMEpNQi4u&embed=true', // 30分無料相談
     partner: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=TTb19UmezEWFtYDj6ZMeYMZiTPmWAOtGj2y61kIkbK9UMVFZTEVIRE1JWkVENTQyTlo4RkpQM1FOMC4u&embed=true', // パートナー応募
+    career: '', // キャリアコンパス・セッション（個人向け）の申込フォーム【要記入】
     height: 1200,     // iframe の高さ(px)。フォームの長さに合わせて調整
   },
 
