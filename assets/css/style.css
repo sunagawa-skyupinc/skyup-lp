@@ -578,6 +578,7 @@ body:has(.sticky-cta) .site-footer { padding-bottom: calc(24px + 80px); }
   .domains { grid-template-columns: repeat(4, 1fr); }
   .reason-figure .domains { grid-template-columns: repeat(2, 1fr); }
   .target-list { grid-template-columns: repeat(3, 1fr); }
+  .target-list.is-4 { grid-template-columns: repeat(2, 1fr); }
   .project-grid { grid-template-columns: repeat(3, 1fr); }
   .hero-cta { flex-direction: row; align-items: center; gap: 20px; }
   .btn-lg { width: auto; }
