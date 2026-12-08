@@ -216,6 +216,7 @@ address { font-style: normal; }
 .hero-inner { display: grid; gap: 32px; align-items: center; }
 .hero-label { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .14em; color: var(--color-accent-on-dark); margin-bottom: 16px; }
 .hero-title { font-size: clamp(1.75rem, 1.1rem + 3.4vw, 3rem); line-height: 1.4; letter-spacing: .03em; }
+.hero-sub { margin-top: 16px; font-size: clamp(1.05rem, .9rem + .8vw, 1.4rem); font-weight: 700; line-height: 1.6; }
 .hero-lead { margin-top: 20px; color: var(--color-on-primary-muted); font-size: 1rem; max-width: 34em; }
 .hero .tags { margin-top: 24px; color: var(--color-on-primary); }
 .hero .tag { border-color: rgba(255, 255, 255, .4); font-weight: 600; }
