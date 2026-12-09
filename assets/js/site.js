@@ -62,7 +62,7 @@
   var cta = isPartner
     ? { href: '#apply', label: '応募する', short: '応募する' }
     : isCareer
-      ? { href: cp('#apply'), label: 'モニター価格で申し込む', short: '申し込む' }
+      ? { href: cp('#apply'), label: '無料モニターに申し込む', short: '申し込む' }
       : { href: lp('#contact'), label: '30分無料相談', short: '無料相談' };
   // ヘッダーのロゴのリンク先・補足表記（個人向けページは法人向けLPへ飛ばさない）
   var home = isCareer ? 'career.html' : 'index.html';
@@ -128,7 +128,6 @@
           '<li><a href="career.html">エンジニアのキャリア分析（個人の方）</a></li>' +
           '<li><a href="partners.html">パートナー募集</a></li>' +
           '<li><a href="privacy.html">個人情報の取扱い</a></li>' +
-          '<li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>' +
         '</ul></nav>' +
       '</div>' +
       '<p class="copyright"><small>&copy; ' + new Date().getFullYear() + ' ' + esc(c.name) + '</small></p>';
