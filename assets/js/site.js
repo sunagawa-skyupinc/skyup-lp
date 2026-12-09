@@ -26,6 +26,11 @@
     return (isIndex ? '' : 'index.html') + hash;
   }
 
+  // career.html 上では "#id"、特定商取引法ページからは "career.html#id"
+  function cp(hash) {
+    return (page === 'career' ? '' : 'career.html') + hash;
+  }
+
   /* ---------- ナビゲーション定義 ---------- */
   var NAV = {
     client: [
@@ -42,13 +47,26 @@
       { href: '#merits', label: '魅力' },
       { href: '#flow', label: '応募の流れ' },
       { href: 'index.html', label: '法人のお客様へ' }
+    ],
+    career: [
+      { href: cp('#about'), label: 'サービスの考え方' },
+      { href: cp('#session'), label: '60分の中身' },
+      { href: cp('#report'), label: '納品物' },
+      { href: cp('#pricing'), label: '料金' },
+      { href: cp('#faq'), label: 'よくある質問' }
     ]
   };
   var isPartner = page === 'partners';
-  var nav = isPartner ? NAV.partner : NAV.client;
+  var isCareer = page === 'career' || page === 'tokushoho'; // 個人向けサービスのページ
+  var nav = isPartner ? NAV.partner : isCareer ? NAV.career : NAV.client;
   var cta = isPartner
     ? { href: '#apply', label: '応募する', short: '応募する' }
-    : { href: lp('#contact'), label: '30分無料相談', short: '無料相談' };
+    : isCareer
+      ? { href: cp('#apply'), label: 'モニター価格で申し込む', short: '申し込む' }
+      : { href: lp('#contact'), label: '30分無料相談', short: '無料相談' };
+  // ヘッダーのロゴのリンク先・補足表記（個人向けページは法人向けLPへ飛ばさない）
+  var home = isCareer ? 'career.html' : 'index.html';
+  var brandSub = isCareer ? 'キャリアコンパス・セッション' : c.name;
 
   /* ---------- ヘッダー ---------- */
   var header = document.getElementById('site-header');
@@ -58,9 +76,9 @@
     }).join('');
     header.innerHTML =
       '<div class="header-inner">' +
-        '<a class="brand" href="index.html" aria-label="' + esc(c.name) + ' トップへ">' +
+        '<a class="brand" href="' + home + '" aria-label="' + esc(c.name) + ' トップへ">' +
           '<img class="brand-logo" src="assets/img/logo.png" alt="" width="628" height="148">' +
-          '<span class="brand-sub">' + esc(c.name) + '</span>' +
+          '<span class="brand-sub">' + esc(brandSub) + '</span>' +
         '</a>' +
         '<nav class="gnav" id="gnav" aria-label="メインメニュー"><ul>' + links + '</ul></nav>' +
         '<a class="btn btn-accent btn-sm header-cta" href="' + esc(cta.href) + '" data-cta="header">' +
@@ -107,8 +125,10 @@
         '</div>' +
         '<nav class="footer-nav" aria-label="フッターメニュー"><ul>' +
           '<li><a href="index.html">採用代行・RPOサービス</a></li>' +
+          '<li><a href="career.html">エンジニアのキャリア分析（個人の方）</a></li>' +
           '<li><a href="partners.html">パートナー募集</a></li>' +
           '<li><a href="privacy.html">個人情報の取扱い</a></li>' +
+          '<li><a href="tokushoho.html">特定商取引法に基づく表記</a></li>' +
         '</ul></nav>' +
       '</div>' +
       '<p class="copyright"><small>&copy; ' + new Date().getFullYear() + ' ' + esc(c.name) + '</small></p>';
@@ -118,6 +138,7 @@
   var fields = {
     name: c.name,
     tel: c.tel,
+    email: c.email,
     url: c.url,
     postal: c.postalCode ? '〒' + c.postalCode : '',
     address: addressLine(),
@@ -125,8 +146,10 @@
   };
   Array.prototype.forEach.call(document.querySelectorAll('[data-company]'), function (el) {
     var key = el.getAttribute('data-company');
-    if (fields[key] != null) el.textContent = fields[key];
+    // メールアドレスは未設定のあいだ、HTML側の【要記入】表示を残す
+    if (fields[key] != null && !(key === 'email' && !fields[key])) el.textContent = fields[key];
     if (key === 'tel' && el.tagName === 'A') el.setAttribute('href', telHref());
+    if (key === 'email' && el.tagName === 'A' && c.email) el.setAttribute('href', 'mailto:' + c.email);
     if (key === 'url' && el.tagName === 'A') el.setAttribute('href', c.url);
   });
 
@@ -149,7 +172,8 @@
       box.innerHTML =
         '<div class="form-pending" role="status">' +
           '<p class="form-pending-title">フォームは準備中です</p>' +
-          (c.tel ? '<p>お急ぎの方はお電話でお問い合わせください。<br>TEL <a href="' + esc(telHref()) + '">' + esc(c.tel) + '</a></p>' : '') +
+          (c.tel && !isCareer ? '<p>お急ぎの方はお電話でお問い合わせください。<br>TEL <a href="' + esc(telHref()) + '">' + esc(c.tel) + '</a></p>' : '') +
+          (isCareer ? '<p>公開まで少しお待ちください。</p>' : '') +
         '</div>';
     }
   });
