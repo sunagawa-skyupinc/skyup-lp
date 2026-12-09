@@ -30,7 +30,7 @@ window.SITE_CONFIG = {
     // 例: 'https://forms.office.com/Pages/ResponsePage.aspx?id=XXXXXXXX&embed=true'
     consultation: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=TTb19UmezEWFtYDj6ZMeYMZiTPmWAOtGj2y61kIkbK9UNU5FVzVYUkVBUEkwUTM2RkJHUzdEMEpNQi4u&embed=true', // 30分無料相談
     partner: 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=TTb19UmezEWFtYDj6ZMeYMZiTPmWAOtGj2y61kIkbK9UMVFZTEVIRE1JWkVENTQyTlo4RkpQM1FOMC4u&embed=true', // パートナー応募
-    career: '', // キャリアコンパス・セッション（個人向け）の申込フォーム【要記入】
+    career: 'https://forms.cloud.microsoft/r/E0r2JE8ayW?embed=true', // キャリアコンパス・セッション（個人向け）の申込フォーム
     height: 1200,     // iframe の高さ(px)。フォームの長さに合わせて調整
   },
 
