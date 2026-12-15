@@ -217,6 +217,19 @@
       var a = e.target.closest('[data-cta]');
       if (a) window.gtag('event', 'cta_click', { cta_position: a.getAttribute('data-cta'), page_type: page });
     });
+    // フォーム（Microsoft Forms の iframe）に入力を始めたことを計測（送信完了は iframe の外から取れないため、その手前の「入力開始」を取る）
+    var engaged = {};
+    window.addEventListener('blur', function () {
+      setTimeout(function () {
+        var el = document.activeElement;
+        if (!el || el.tagName !== 'IFRAME' || !el.classList.contains('form-iframe')) return;
+        var box = el.closest('[data-form]');
+        var key = box ? box.getAttribute('data-form') : 'unknown';
+        if (engaged[key]) return;
+        engaged[key] = true;
+        window.gtag('event', 'form_engage', { form_name: key, page_type: page });
+      }, 0);
+    });
   }
 
   /* ---------- スマホ用 追従CTA ---------- */
